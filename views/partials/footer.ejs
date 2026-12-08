@@ -1,6 +1,23 @@
-<div class="footer">
-    <p>Made by Ishan</p>
-</div>
+    </main>
 
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <p>Crafted by Ishan</p>
+            <p class="footer-meta">Fast, accurate conversions — no reloads required.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var toggle = document.getElementById("themeToggle");
+            if (!toggle) return;
+            toggle.addEventListener("click", function () {
+                var root = document.documentElement;
+                var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+                root.setAttribute("data-theme", next);
+                try { localStorage.setItem("uc-theme", next); } catch (error) { }
+            });
+        })();
+    </script>
 </body>
 </html>

@@ -1,16 +1,46 @@
-<%- include("./partials/header") %> 
+<%- include("./partials/header", { title: "Unit Converter — Length, Weight, Temperature & Speed" }) %>
 
+<section class="hero">
+    <span class="eyebrow"><i class="fa-solid fa-bolt"></i> Instant &amp; precise</span>
+    <h1>Every unit.<br><span class="gradient-text">One clean converter.</span></h1>
+    <p class="hero-sub">Switch between length, weight, temperature and speed with a live, distraction-free converter built for accuracy.</p>
+</section>
 
-<h1>Unit &nbsp;Converter</h1>
-<i class="fa-solid fa-recycle"></i>
-<div class="container text-center">
-    <div class="row up">
-        <div class="col col-lg-3"><a href="/length" class="entity btn btn-dark btn-lg"><div class="entity-text">Length</div></a></div>
-        <div class="col col-lg-3"><a href="/weight" class="entity btn btn-dark btn-lg"><div class="entity-text">Weight</div></a></div>
-        <div class="col col-lg-3"><a href="/temperature" class="entity btn btn-dark btn-lg"><div class="entity-text">Temperature</div></a></div>
-        <div class="col col-lg-3"><a href="/speed" class="entity btn btn-dark btn-lg"><div class="entity-text">Speed</div></a></div>
+<section class="category-grid" aria-label="Conversion categories">
+    <% categories.forEach(function(category){ %>
+    <a class="category-card" href="/<%= category.slug %>">
+        <span class="category-icon"><i class="fa-solid <%= category.icon %>"></i></span>
+        <span class="category-body">
+            <span class="category-title"><%= category.name %></span>
+            <span class="category-units"><%= category.units.join(" · ") %></span>
+        </span>
+        <span class="category-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <% }); %>
+</section>
+
+<section class="feature-strip" aria-label="Features">
+    <div class="feature">
+        <i class="fa-solid fa-bolt"></i>
+        <div>
+            <strong>Real-time results</strong>
+            <span>Values update the moment you type.</span>
+        </div>
     </div>
-</div>
+    <div class="feature">
+        <i class="fa-solid fa-crosshairs"></i>
+        <div>
+            <strong>Precision first</strong>
+            <span>High-precision math under the hood.</span>
+        </div>
+    </div>
+    <div class="feature">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <div>
+            <strong>Zero friction</strong>
+            <span>No sign-ups, no clutter — just convert.</span>
+        </div>
+    </div>
+</section>
 
-
-<%- include("./partials/footer") %> 
+<%- include("./partials/footer") %>
